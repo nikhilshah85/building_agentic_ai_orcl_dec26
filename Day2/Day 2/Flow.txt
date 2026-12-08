@@ -1,0 +1,8 @@
+PDF file -- > chunks -- > token --> embedding -->  vectors --> stored in vector db
+
+
+User query --> tokens --> embedding ->> vector --> compared / fetched from vector db ((create a proficient prompt - converted into tokens) + top chunks) -----> LLM
+
+
+
+
