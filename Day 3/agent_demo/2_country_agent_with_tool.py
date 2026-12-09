@@ -6,7 +6,7 @@ from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from langchain_openai import ChatOpenAI
 # python -m pip install duckduckgo-search
-from duckduckgo_search import DDGS
+from ddgs import DDGS
 
 # =====================================================
 # Load Environment

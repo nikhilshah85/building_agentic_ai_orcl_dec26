@@ -1,0 +1,6 @@
+PDF  ->
+	 Load ->
+		 Braek it into chunks of 500 words
+						  --> convert this chunks into embedding
+											--> store into vector 
+													      --> initilize

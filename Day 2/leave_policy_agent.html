@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPL Leave Policy AI Agent</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f9fc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #333;
+  }
+  header {
+    background-color: #004a8f;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+  #upl-logo {
+    height: 40px;
+    width: auto;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    max-width: 700px;
+    margin: 20px auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    background-color: white;
+    border-radius: 8px;
+  }
+  label, input, button {
+    font-size: 1rem;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  #question {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #004a8f;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+  }
+  #question:focus {
+    outline: none;
+    border-color: #f39c12;
+    box-shadow: 0 0 5px #f39c12;
+  }
+  button {
+    background-color: #004a8f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #003366;
+  }
+  #answer {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    min-height: 80px;
+    border-left: 5px solid #004a8f;
+    padding-left: 15px;
+  }
+  #summary {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #666;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    max-width: 700px;
+    width: 100%;
+  }
+  @media (max-width: 768px) {
+    main {
+      max-width: 90%;
+      padding: 20px 15px;
+    }
+    button {
+      width: 100%;
+      padding: 14px 10px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>UPL Leave Policy AI Agent</h1>
+  <img id="upl-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/3/38/UPL_Company_Logo.svg/2560px-UPL_Company_Logo.svg.png" alt="UPL Logo">
+</header>
+<main>
+  <label for="question">Ask a question about leave policies:</label>
+  <input type="text" id="question" placeholder="Type your question here...">
+  <button id="askBtn">Ask</button>
+  <div id="answer" aria-live="polite"></div>
+  <div id="summary"></div>
+</main>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+  function getTimeStamp() {
+    return new Date().toLocaleTimeString();
+  }
+
+  async function fetchAnswer(question) {
+    const startTime = performance.now();
+
+    let response = '';
+    let tokens = 0;
+    let cost = 0;
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch from backend');
+      }
+
+      const data = await res.json();
+      response = data.answer;
+      tokens = data.summary.tokensUsed;
+      cost = data.summary.cost;
+      const endTime = performance.now();
+      const timeTakenMs = (endTime - startTime).toFixed(2);
+
+      return { answer: response, tokens, cost, timeTaken: timeTakenMs };
+
+    } catch (error) {
+      response = `Error: ${error.message}`;
+      return { answer: response, tokens: 0, cost: 0, timeTaken: 0 };
+    }
+  }
+
+  $('#askBtn').on('click', async function() {
+    const question = $('#question').val().trim();
+    if(question === '') {
+      $('#answer').html('<em>Please enter a question.</em>');
+      $('#summary').empty();
+      return;
+    }
+
+    $('#answer').html('Searching for answer...');
+    $('#summary').empty();
+
+    const result = await fetchAnswer(question);
+
+    $('#answer').html(result.answer);
+    $('#summary').html(`Summary: Response time: ${result.timeTaken} ms | Tokens used: ${result.tokens} | Cost: $${result.cost}`);
+  });
+});
+</script>
+</body>
+</html>

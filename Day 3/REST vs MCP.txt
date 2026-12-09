@@ -1,0 +1,21 @@
+1. Schema needs to the part of application
+2. We had to write all the function, 
+	for that we needed
+		OPENAI - api key
+		wether key + REST URL and parameters
+		tavelly key + rest url and parameter
+
+	also the schema we and description was inside the application
+
+
+3. other application will need to copy paste this above code
+----------------------
+
+
+instead 
+now we can have a Server
+1. which will have all the tools, also with call making abilities, url, schema, api keys access etc...
+2. it will be running in a centraled location, so other applications/developers will connect here and 
+	a. get to know what are the tools list, along with description and parameters, schema
+	b. code/logic is already written, which has resturl and api key readings, organization does not want to share it across 
+		all the projects (operations team will not want this to be shared)

@@ -59,7 +59,7 @@ vectorstore = Chroma.from_documents(
 )
 
 retriever = vectorstore.as_retriever(
-    search_kwargs={"k": 2}
+    search_kwargs={"k": 3}
 )
 
 # ---------------------------------
@@ -95,7 +95,7 @@ while True:
     prompt = f"""
 You are a Country Expert AI.
 
-Use ONLY the supplied context.
+Use ONLY the supplied context. Do not answer  anything outside the data present in context 
 
 Context:
 {context}
