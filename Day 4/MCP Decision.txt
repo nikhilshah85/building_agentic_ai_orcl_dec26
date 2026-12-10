@@ -1,0 +1,17 @@
+
+
+			
+
+whn u need mcp server
+
+1. when you multiple agents 
+2. when u multiple application (10 apps)
+3. when you have external calls (to db / rest / sap / file system)
+4. you have developers, and you do not wish you share to communication logic / credentials
+	eg. db - username and pwd (even servername)
+	    rest api - do not wish to share the URL 
+
+	thus let us have 
+		a. 1 centralised code base, which has
+			a. functions to connected with the above sources
+		
