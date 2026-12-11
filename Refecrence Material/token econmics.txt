@@ -1,0 +1,4 @@
+1. choose the models wisely 
+2. cache the token, input, output and context
+3. simply try to block request for huge demands, eg. install oracle 12g developer edition
+4. make sure users context window, output token is not set wider 
