@@ -1,0 +1,17 @@
+		Capstone Project :
+				Create a Agentic Ai solution for banking system
+	1. Agent will answer user queries in regards to banking, transactions, credit card, loans, investment 
+	2. Agent need to read the query, decide on the intent and pickup the right tool to answer
+	3. Tools will also be used in multiple applications so we need to run it on MCP server
+	4. Developers do not have access to database or rest api keys, so mcp will suffice the same
+	5. About banking questions, can be answered from the document I am sharing, if the answer is available answer from it, else do a web search	
+	Give proper systems prompt, instructions to the agent, application, to answer in a precise language
+	
+	use best of the knowledge to create the enterprise grade application
+		Hint : refer RAG knowledge, orchestration, MCP, Agents so far what we have covered
+		-------------
+		We need this to be an UI application - HTML, CSS, JS 
+			give prompts to give a good presentable UI
+
+---------------------------------------------------------------------------------------------------------
+	also capture the total tokens spend for completing the project, and it to calculate the cost of this project development

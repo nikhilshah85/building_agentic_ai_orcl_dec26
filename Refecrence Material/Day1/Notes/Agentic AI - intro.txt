@@ -1,0 +1,57 @@
+Agentic AI - imagine this Is some helper doing things for you
+
+1. Single Agent - Alexa play this song for me, 
+		   reply to an email from Micheal
+
+2. Single Agent - What is the temperature in New York right now ?
+	temperature is present
+		a. on the internet - many sites
+		b. on the standard weather forecast terminal (api endpoint)
+
+	because, agent has to leave your application and search outside
+		you create something called as a REST api endpoint (tools)
+			agent + tool 
+				(tool is a function) 
+
+3. Single Agent - what is the temperature in New York (weather forecase api)
+		  What is the USD to INR rate (exchange rate api)
+		  What is the status of flight AI5636 (airlines api)
+
+			this is lot of switch cases / if condition, database query
+			this will keep on increasing 
+	when you have ever increasing tools for various activities - MCP comes into picture
+
+
+4. Multi Agent - Plan me a 10 days holiday from 15th Dec to 25th dec along with my family
+		for Europe, book the best flight for me, best hotel - prefer 4 star, places to visit, book a 		guide and a chaufer for 10 days, I have a budget of 10,00,000 INR
+		and send me all the booking details before making payment, I will give you confirmation
+
+			Agents communication, agent sharing the data
+
+		agents will plan, take decisions, do a research, analyze, 
+			how will it do this ? we as a developer did not program this, or trained our agents for the same !!
+		this is where LangChain, Langgraph comes into picture
+
+
+
+		Agents 
+		Tools
+		MCP
+		LangChain + Langgraph + (Langsmith)
+
+
+			
+
+		
+
+
+
+
+
+
+
+
+
+
+
+		  
